@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agentic AI Python Code Reviewer"
+  short_description: "Review Python code for bugs, risks, and test gaps."
+  default_prompt: "Review the provided Python changes, prioritize concrete findings by severity, cite file and line references, and call out missing tests and regression risks."

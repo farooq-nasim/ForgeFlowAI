@@ -1,0 +1,4 @@
+interface:
+  display_name: "Presentation Deck Expert"
+  short_description: "Build strategic, executive-ready presentation decks"
+  default_prompt: "Use $presentation-deck-expert to plan and draft a persuasive slide deck for my audience and objective."

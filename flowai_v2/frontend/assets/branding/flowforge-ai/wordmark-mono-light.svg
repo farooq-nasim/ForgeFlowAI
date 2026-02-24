@@ -1,0 +1,8 @@
+<svg width="900" height="220" viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FlowForge monochrome light wordmark">
+  <rect x="16" y="16" width="134" height="188" rx="28" fill="#0F172A"/>
+  <path d="M44 72H104M44 112H88M44 152H76" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+  <path d="M100 86L116 112L100 138" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <text x="180" y="102" fill="#0F172A" font-size="66" font-family="Sora, Space Grotesk, Avenir Next, Segoe UI, sans-serif" font-weight="750" letter-spacing="2">FLOWFORGE</text>
+  <text x="180" y="160" fill="#334155" font-size="38" font-family="JetBrains Mono, IBM Plex Mono, Menlo, monospace" font-weight="600" letter-spacing="9">AI DATA OPS</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ForgeFlow favicon">
+  <defs>
+    <linearGradient id="ff-fav-cyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#42E8FF"/>
+      <stop offset="100%" stop-color="#27C6FF"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0A1324" stroke="#20406B" stroke-width="2"/>
+  <circle cx="23" cy="32" r="14" fill="#0D1D37" stroke="#2B4F7E" stroke-width="1.5"/>
+  <path d="M15 25h12M15 32h10M15 39h8" stroke="url(#ff-fav-cyan)" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M17 33h2l2-4 2 8 2-5 2 1h2" fill="none" stroke="#FFC766" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M34 24c8 2 8 14 0 16" fill="none" stroke="#FFC766" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

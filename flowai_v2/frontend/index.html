@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ForgeFlow AI Control</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/branding/flowforge-ai/favicon.svg" />
+  <link rel="stylesheet" href="./styles.css?v=19" />
+</head>
+<body>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="i-code" viewBox="0 0 24 24">
+      <path d="M8 6 3 12l5 6M16 6l5 6-5 6"/>
+    </symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24">
+      <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1M12 9a3 3 0 100 6 3 3 0 000-6z"/>
+    </symbol>
+    <symbol id="i-database" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="5" rx="7" ry="3"/>
+      <path d="M5 5v6c0 1.7 3.1 3 7 3s7-1.3 7-3V5M5 11v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M12 3v11m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 3l7 3v6c0 5-3.2 8.6-7 10-3.8-1.4-7-5-7-10V6l7-3z"/>
+      <path d="m9.5 12.5 2 2 3.5-3.5"/>
+    </symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24">
+      <path d="m12 4 8 4-8 4-8-4 8-4zM4 12l8 4 8-4M4 16l8 4 8-4"/>
+    </symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24">
+      <path d="M9 7V3m6 4V3M8 7h8v4a4 4 0 01-4 4v4"/>
+      <path d="M10 21h4"/>
+    </symbol>
+    <symbol id="i-log" viewBox="0 0 24 24">
+      <path d="M4 6h16M4 12h16M4 18h10"/>
+      <circle cx="17" cy="18" r="3"/>
+    </symbol>
+  </svg>
+  <div class="bg-glow"></div>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img class="brand-mark-img brand-mark-compact" src="./assets/branding/flowforge-ai/wordmark.svg?v=3" alt="Flowforge logo" />
+      </div>
+      <nav class="sidebar-nav">
+        <p class="nav-group">Overview</p>
+        <button class="sidebar-link" data-tab="dashboard"><span class="nav-icon"><svg class="icon-svg"><use href="#i-log"/></svg></span><span>Dashboard</span></button>
+        <button class="sidebar-link active" data-tab="setup"><span class="nav-icon"><svg class="icon-svg"><use href="#i-settings"/></svg></span><span>Setup</span></button>
+        <button class="sidebar-link" data-tab="sources"><span class="nav-icon"><svg class="icon-svg"><use href="#i-database"/></svg></span><span>Sources</span></button>
+        <p class="nav-group">Pipeline</p>
+        <button class="sidebar-link" data-tab="ingest"><span class="nav-icon"><svg class="icon-svg"><use href="#i-download"/></svg></span><span>Ingestion</span></button>
+        <button class="sidebar-link" data-tab="observability"><span class="nav-icon"><svg class="icon-svg"><use href="#i-shield"/></svg></span><span>Observability</span></button>
+        <button class="sidebar-link" data-tab="bronze"><span class="nav-icon"><svg class="icon-svg"><use href="#i-layers"/></svg></span><span>Bronze Viewer</span></button>
+        <button class="sidebar-link" data-tab="mappings"><span class="nav-icon"><svg class="icon-svg"><use href="#i-code"/></svg></span><span>Mappings</span></button>
+        <button class="sidebar-link" data-tab="quality"><span class="nav-icon"><svg class="icon-svg"><use href="#i-shield"/></svg></span><span>Quality</span></button>
+        <button class="sidebar-link" data-tab="contracts"><span class="nav-icon"><svg class="icon-svg"><use href="#i-settings"/></svg></span><span>Contracts</span></button>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <span>Backend Online</span>
+      </div>
+    </aside>
+
+    <main class="shell">
+      <div class="top-rail card">
+        <div class="top-rail-left">
+          <span class="live-dot"></span>
+          <span>LIVE</span>
+        </div>
+        <div class="top-rail-mid">Model: <b id="topRailModel">qwen2.5-coder:7b</b></div>
+        <div class="top-rail-right">
+          <span class="rail-pill">Controls Online</span>
+        </div>
+      </div>
+
+      <header class="hero card card-accent card-interactive">
+        <div class="hero-top">
+          <div>
+            <h1>Control Panel</h1>
+            <p class="muted">Autonomous no-code agents for setup, sources, ingest, and bronze lakehouse operations.</p>
+          </div>
+          <div class="hero-actions">
+            <label class="field small">
+              <span>Backend URL</span>
+              <input id="apiBase" value="http://127.0.0.1:8110" />
+            </label>
+            <button id="toggleControlPanelBtn" class="btn" type="button" aria-expanded="true">Collapse</button>
+            <button id="refreshHealth" class="btn">Sync</button>
+          </div>
+        </div>
+        <div class="hero-chips">
+          <span class="chip chip-success">All Systems Healthy</span>
+          <span class="chip">Interactive Controls Active</span>
+        </div>
+        <div class="run-strip">
+          <div class="metric clickable">
+            <span class="metric-label">Run</span>
+            <span id="metricRunId" class="metric-value">-</span>
+          </div>
+          <div class="metric clickable">
+            <span class="metric-label">Status</span>
+            <span id="metricStatus" class="badge">idle</span>
+          </div>
+          <div class="metric clickable">
+            <span class="metric-label">Objects</span>
+            <span id="metricObjects" class="metric-value">0</span>
+          </div>
+          <div class="metric clickable">
+            <span class="metric-label">Writes</span>
+            <span id="metricWrites" class="metric-value">0</span>
+          </div>
+          <div class="metric clickable">
+            <span class="metric-label">Profile Time</span>
+            <span id="metricProfileTime" class="metric-value">-</span>
+          </div>
+        </div>
+        <div class="status-surface">
+          <pre id="healthBox" class="console">waiting...</pre>
+          <article class="card card-accent card-interactive inline-activity-card">
+            <h2><span class="section-icon"><svg class="icon-svg"><use href="#i-log"/></svg></span>Activity Log</h2>
+            <div class="row" style="margin-bottom:0.5rem;">
+              <button id="refreshLogsBtn" class="btn" type="button">Refresh Logs</button>
+              <button id="clearLogsBtn" class="btn" type="button">Clear Logs</button>
+            </div>
+            <div class="activity-split">
+              <div class="activity-col">
+                <small class="muted">Logs</small>
+                <pre id="logBox" class="console">No activity yet.</pre>
+              </div>
+              <div class="activity-col">
+                <small class="muted">Agent Trace</small>
+                <pre id="traceBox" class="console">No run trace yet.</pre>
+              </div>
+            </div>
+          </article>
+        </div>
+      </header>
+
+      <nav class="tabs card card-interactive">
+        <button class="tab" data-tab="dashboard"><span class="tab-icon"><svg class="icon-svg"><use href="#i-log"/></svg></span><span>Dashboard</span></button>
+        <button class="tab active" data-tab="setup"><span class="tab-icon"><svg class="icon-svg"><use href="#i-settings"/></svg></span><span>Setup</span></button>
+        <button class="tab" data-tab="sources"><span class="tab-icon"><svg class="icon-svg"><use href="#i-database"/></svg></span><span>Sources</span></button>
+        <button class="tab" data-tab="ingest"><span class="tab-icon"><svg class="icon-svg"><use href="#i-download"/></svg></span><span>Ingestion</span></button>
+        <button class="tab" data-tab="observability"><span class="tab-icon"><svg class="icon-svg"><use href="#i-shield"/></svg></span><span>Observability</span></button>
+        <button class="tab" data-tab="bronze"><span class="tab-icon"><svg class="icon-svg"><use href="#i-layers"/></svg></span><span>Bronze</span></button>
+        <button class="tab" data-tab="mappings"><span class="tab-icon"><svg class="icon-svg"><use href="#i-code"/></svg></span><span>Mappings</span></button>
+        <button class="tab" data-tab="quality"><span class="tab-icon"><svg class="icon-svg"><use href="#i-shield"/></svg></span><span>Quality</span></button>
+        <button class="tab" data-tab="contracts"><span class="tab-icon"><svg class="icon-svg"><use href="#i-settings"/></svg></span><span>Contracts</span></button>
+      </nav>
+
+      <section class="workspace">
+        <div class="workspace-main">
+          <section class="panel-grid" data-panel="dashboard">
+            <article class="card card-accent card-interactive span-2 dashboard-hero">
+              <div class="dashboard-kicker">Command Deck</div>
+              <div class="dashboard-hero-grid">
+                <div>
+                  <h2>Run the lakehouse like an AI control room.</h2>
+                  <p class="muted">Monitor source reliability, push clean data to Bronze, and keep every operation visible with approvals and activity logs.</p>
+                  <div class="dashboard-actions">
+                    <button class="btn accent dashboard-action" data-tab-target="sources"><span class="btn-icon"><svg class="icon-svg"><use href="#i-plug"/></svg></span>Configure Sources</button>
+                    <button class="btn dashboard-action" data-tab-target="ingest"><span class="btn-icon"><svg class="icon-svg"><use href="#i-download"/></svg></span>Run Ingest</button>
+                    <button class="btn" id="refreshDashboardBtn" type="button"><span class="btn-icon"><svg class="icon-svg"><use href="#i-log"/></svg></span>Refresh Dashboard</button>
+                  </div>
+                </div>
+                <div class="dashboard-mini-grid">
+                  <div class="summary-box">
+                    <small><span class="mini-label-icon"><svg class="icon-svg"><use href="#i-shield"/></svg></span>System Health</small>
+                    <b id="dashHealth">Checking</b>
+                  </div>
+                  <div class="summary-box">
+                    <small><span class="mini-label-icon"><svg class="icon-svg"><use href="#i-layers"/></svg></span>Pipeline Footprint</small>
+                    <b id="dashFootprint">0</b>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="card card-interactive">
+              <h2>Agent Command Deck</h2>
+              <p class="muted">Launch each stage with clear operational context.</p>
+              <div class="dashboard-link-grid">
+                <button class="card-link dashboard-action" data-tab-target="setup"><span class="btn-icon"><svg class="icon-svg"><use href="#i-settings"/></svg></span>Setup</button>
+                <button class="card-link dashboard-action" data-tab-target="sources"><span class="btn-icon"><svg class="icon-svg"><use href="#i-database"/></svg></span>Sources</button>
+                <button class="card-link dashboard-action" data-tab-target="ingest"><span class="btn-icon"><svg class="icon-svg"><use href="#i-download"/></svg></span>Ingest</button>
+                <button class="card-link dashboard-action" data-tab-target="observability"><span class="btn-icon"><svg class="icon-svg"><use href="#i-shield"/></svg></span>Approvals</button>
+                <button class="card-link dashboard-action" data-tab-target="bronze"><span class="btn-icon"><svg class="icon-svg"><use href="#i-layers"/></svg></span>Bronze</button>
+              </div>
+            </article>
+
+            <article class="card card-interactive">
+              <h2>Layer Pulse</h2>
+              <div class="pulse-list">
+                <div class="pulse-row"><span><span class="mini-label-icon"><svg class="icon-svg"><use href="#i-database"/></svg></span>Sources</span><b id="dashSourcesCount">0</b></div>
+                <div class="pulse-row"><span><span class="mini-label-icon"><svg class="icon-svg"><use href="#i-layers"/></svg></span>Bronze Datasets</span><b id="dashBronzeCount">0</b></div>
+                <div class="pulse-row"><span><span class="mini-label-icon"><svg class="icon-svg"><use href="#i-shield"/></svg></span>Pending Approvals</span><b id="dashApprovalsCount">0</b></div>
+                <div class="pulse-row"><span><span class="mini-label-icon"><svg class="icon-svg"><use href="#i-log"/></svg></span>Latest Run</span><b id="dashRunStatus">idle</b></div>
+              </div>
+            </article>
+
+            <article class="card card-interactive span-2">
+              <h2>Recent Activity</h2>
+              <div id="dashRecentActivity" class="list muted">No recent activity yet.</div>
+            </article>
+          </section>
+
+          <section class="panel-grid active" data-panel="setup">
+            <article class="card card-accent card-interactive span-2">
+              <div class="setup-hero">
+                <div>
+                  <h2>Platform Setup</h2>
+                  <p class="muted">Configure lakehouse and LLM providers for agent execution.</p>
+                </div>
+                <div class="setup-summary">
+                  <div class="summary-box"><small>Provider</small><b id="setupSummaryProvider">ollama</b></div>
+                  <div class="summary-box"><small>Model</small><b id="setupSummaryModel">qwen2.5:7b</b></div>
+                  <div class="summary-box"><small>Mode</small><b id="setupSummaryMode">on_prem</b></div>
+                </div>
+              </div>
+
+              <div class="setup-tabs">
+                <button class="chip">Phase 1 setup</button>
+                <button class="chip">Lakehouse</button>
+                <button class="chip">LLM</button>
+              </div>
+
+              <div class="setup-grid">
+                <div class="setup-col">
+                  <h3>LLM Configuration</h3>
+                  <div class="field"><span>Provider</span>
+                    <select id="llmProvider">
+                      <option value="ollama">ollama</option>
+                      <option value="openai">openai (ChatGPT)</option>
+                      <option value="openai_compatible">openai_compatible (OpenRouter/Groq/etc)</option>
+                    </select>
+                  </div>
+                  <div class="field"><span>Model</span><input id="llmModel" value="qwen2.5:7b" /></div>
+                  <div class="field"><span>Ollama Base URL</span><input id="ollamaBaseUrl" value="http://localhost:11434" /></div>
+                  <div class="field"><span>OpenAI API Key</span><input id="openaiApiKey" type="password" placeholder="sk-..." /></div>
+                  <div class="field"><span>OpenAI Base URL</span><input id="openaiBaseUrl" value="https://api.openai.com/v1" /></div>
+                  <div class="field"><span>Compatible API Key</span><input id="openaiCompatibleApiKey" type="password" placeholder="provider key" /></div>
+                  <div class="field"><span>Compatible Base URL</span><input id="openaiCompatibleBaseUrl" placeholder="https://openrouter.ai/api/v1" /></div>
+                  <div class="field"><span>Temperature</span><input id="llmTemperature" value="0.1" /></div>
+                </div>
+
+                <div class="setup-col">
+                  <h3>Lakehouse Configuration</h3>
+                  <div class="field"><span>Mode</span>
+                    <select id="lakehouseMode">
+                      <option value="on_prem">on_prem</option>
+                      <option value="cloud">cloud</option>
+                    </select>
+                  </div>
+
+                  <div id="onPremFields">
+                    <div class="field"><span>Query Engine</span>
+                      <select id="queryEngine">
+                        <option value="duckdb">duckdb</option>
+                        <option value="trino">trino</option>
+                        <option value="spark">spark</option>
+                      </select>
+                    </div>
+                    <div class="field"><span>Warehouse Path</span><input id="warehousePath" value="/tmp/flowai_v2/lakehouse/warehouse" /></div>
+                    <div class="field"><span>Catalog Path</span><input id="catalogPath" value="/tmp/flowai_v2/lakehouse/catalog/pyiceberg_catalog" /></div>
+                    <div class="field"><span>DuckDB Database Path</span><input id="duckdbDatabasePath" value="/tmp/flowai_v2/lakehouse/duckdb/flowforge.duckdb" /></div>
+                    <div id="trinoFields">
+                      <div class="row">
+                        <div class="field" style="flex:1;"><span>Trino Host</span><input id="trinoHost" placeholder="localhost" /></div>
+                        <div class="field" style="flex:1;"><span>Trino Port</span><input id="trinoPort" value="8080" /></div>
+                      </div>
+                      <div class="row">
+                        <div class="field" style="flex:1;"><span>Trino Catalog</span><input id="trinoCatalog" placeholder="iceberg" /></div>
+                        <div class="field" style="flex:1;"><span>Trino Schema</span><input id="trinoSchema" placeholder="default" /></div>
+                      </div>
+                      <div class="field"><span>Trino User</span><input id="trinoUser" placeholder="flowforge" /></div>
+                    </div>
+                  </div>
+
+                  <div id="cloudFields">
+                    <div class="row">
+                      <div class="field" style="flex:1;"><span>Catalog Name</span><input id="catalogName" value="default" /></div>
+                      <div class="field" style="flex:1;"><span>Object Store</span>
+                        <select id="objectStore">
+                          <option value="s3">s3</option>
+                          <option value="adls">adls</option>
+                          <option value="gcs">gcs</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="field"><span>S3 Bucket</span><input id="s3Bucket" placeholder="my-bucket" /></div>
+                    <div class="row">
+                      <div class="field" style="flex:1;"><span>S3 Region</span><input id="s3Region" placeholder="us-east-1" /></div>
+                      <div class="field" style="flex:1;"><span>S3 Endpoint</span><input id="s3Endpoint" placeholder="https://s3.amazonaws.com" /></div>
+                    </div>
+                  </div>
+
+                  <h3>Agent Model Routing</h3>
+                  <div class="row">
+                    <div class="field" style="flex:1;"><span>Ingest Model</span><input id="agentIngestModel" placeholder="inherit default" /></div>
+                    <div class="field" style="flex:1;"><span>Quality Model</span><input id="agentQualityModel" placeholder="inherit default" /></div>
+                  </div>
+                  <div class="row">
+                    <div class="field" style="flex:1;"><span>Transform Model</span><input id="agentTransformModel" placeholder="inherit default" /></div>
+                    <div class="field" style="flex:1;"><span>Gold Model</span><input id="agentGoldModel" placeholder="inherit default" /></div>
+                  </div>
+
+                  <h3>Bronze Privacy Guard</h3>
+                  <div class="field"><span>PII/PHI Mode</span>
+                    <select id="bronzePrivacyMode">
+                      <option value="off">off</option>
+                      <option value="detect_only">detect_only</option>
+                      <option value="mask_on_write">mask_on_write</option>
+                    </select>
+                  </div>
+                  <div class="field"><span>Mask Strategy</span>
+                    <select id="bronzeMaskStrategy">
+                      <option value="partial">partial</option>
+                      <option value="hash">hash</option>
+                    </select>
+                  </div>
+                  <div class="field checkbox"><input id="bronzeDetectWithLlm" type="checkbox" /><span>Use LLM for detection (future)</span></div>
+                  <div class="field"><span>PII Threshold</span><input id="bronzePiiThreshold" type="number" step="0.01" min="0" max="1" value="0.85" /></div>
+                </div>
+              </div>
+
+              <div class="setup-actions">
+                <div class="field"><span>Tenant</span>
+                  <select id="tenantSelect">
+                    <option value="default">Default Tenant</option>
+                  </select>
+                </div>
+                <div class="field"><span>Tenant ID (new)</span><input id="tenantId" value="" placeholder="e.g. HC_Group" /></div>
+                <div class="field"><span>Tenant Name</span><input id="tenantName" value="Default Tenant" /></div>
+                <div class="field"><span>Domain</span>
+                  <select id="domainSelect">
+                    <option value="default">Default Domain</option>
+                  </select>
+                </div>
+                <div class="field"><span>Domain ID</span><input id="domainId" value="default" /></div>
+                <div class="field"><span>Domain Name</span><input id="domainName" value="Default Domain" /></div>
+                <button id="domainAddUpdateBtn" class="btn" type="button">Add/Update Domain</button>
+                <button id="domainRemoveBtn" class="btn" type="button">Remove Domain</button>
+                <button id="bootstrapBtn" class="btn">Bootstrap</button>
+                <button id="saveSetupBtn" class="btn accent">Save Setup</button>
+                <button id="validateSetupBtn" class="btn" type="button">Validate Setup</button>
+                <button id="loadSetupBtn" class="btn" type="button">Reload Setup</button>
+              </div>
+            </article>
+          </section>
+
+          <section class="panel-grid" data-panel="sources">
+            <article class="card card-bronze card-interactive span-2">
+              <h2><span class="section-icon"><svg class="icon-svg"><use href="#i-plug"/></svg></span>Database Connection</h2>
+              <div class="field"><span>Tenant</span>
+                <select id="srcTenantId">
+                  <option value="default">Default Tenant</option>
+                </select>
+              </div>
+              <div class="field"><span>Domain</span>
+                <select id="srcDomainId">
+                  <option value="default">Default Domain</option>
+                </select>
+              </div>
+              <div class="row">
+                <div class="field" style="flex:1;"><span>Source Type</span>
+                  <select id="srcDbType">
+                    <option value="postgres">PostgreSQL</option>
+                    <option value="mysql">MySQL</option>
+                    <option value="sqlserver">SQL Server</option>
+                  </select>
+                </div>
+                <div class="field" style="flex:1;"><span>Display Name</span><input id="srcDisplayName" placeholder="e.g. Production DB" /></div>
+              </div>
+              <div class="row">
+                <div class="field" style="flex:1;"><span>Host</span><input id="srcHost" value="localhost" /></div>
+                <div class="field" style="flex:1;"><span>Port</span><input id="srcPort" value="5432" /></div>
+              </div>
+              <div class="row">
+                <div class="field" style="flex:1;"><span>Database</span><input id="srcDatabase" placeholder="mydb" /></div>
+                <div class="field" style="flex:1;"><span>Schema</span><input id="srcSchema" value="public" /></div>
+              </div>
+              <div class="row">
+                <div class="field" style="flex:1;"><span>Username</span><input id="srcUsername" value="postgres" /></div>
+                <div class="field" style="flex:1;"><span>Password</span><input id="srcPassword" type="password" placeholder="••••••••" /></div>
+              </div>
+              <button id="createSourceBtn" class="btn accent">+ Add Database Source</button>
+            </article>
+
+            <article class="card card-bronze card-interactive">
+              <h2><span class="section-icon"><svg class="icon-svg"><use href="#i-database"/></svg></span>Sources</h2>
+              <div class="row">
+                <select id="listTenantId">
+                  <option value="default">Default Tenant</option>
+                </select>
+                <button id="listSourcesBtn" class="btn">Refresh</button>
+                <button id="deleteAllSourcesBtn" class="btn" type="button">Delete All</button>
+              </div>
+              <div id="sourcesList" class="list muted">No sources loaded.</div>
+            </article>
+
+            <article class="card card-bronze card-interactive">
+              <h2><span class="section-icon"><svg class="icon-svg"><use href="#i-download"/></svg></span>File Upload + AI Profile</h2>
+              <div class="field"><span>Tenant</span>
+                <select id="uploadTenantId">
+                  <option value="default">Default Tenant</option>
+                </select>
+              </div>
+              <div class="field"><span>Domain</span>
+                <select id="uploadDomainId">
+                  <option value="default">Default Domain</option>
+                </select>
+              </div>
+              <div class="field"><span>Source Label</span><input id="uploadSourceName" value="file_upload" /></div>
+              <div class="field"><span>User Prompt (optional)</span><input id="uploadPrompt" placeholder="Extract meaningful profile and glossary" /></div>
+              <div class="field">
+                <span>Files</span>
+                <label class="file-picker">
+                  <input id="uploadFiles" type="file" multiple />
+                  <span class="file-picker-btn">Choose Files</span>
+                  <span id="uploadFilesLabel" class="file-picker-label">No files selected</span>
+                </label>
+              </div>
+              <button id="uploadFilesBtn" class="btn accent" type="button">Upload & Ingest</button>
+            </article>
+          </section>
+
+          <section class="panel-grid" data-panel="ingest">
+            <article class="card card-bronze card-interactive">
+              <h2><span class="section-icon"><svg class="icon-svg"><use href="#i-download"/></svg></span>Run Ingest</h2>
+              <div class="field"><span>Tenant</span>
+                <select id="ingTenantId">
+                  <option value="default">Default Tenant</option>
+                </select>
+              </div>
+              <div class="field"><span>Domain</span>
+                <select id="ingDomainId">
+                  <option value="default">Default Domain</option>
+                </select>
+              </div>
+              <div class="field">
+                <span>Source</span>
+                <select id="ingSourceSelect">
+                  <option value="">Select a source...</option>
+                </select>
+                <small id="ingSourceMeta" class="muted">No source selected</small>
+              </div>
+              <div class="field"><span>Objects (comma)</span><input id="ingObjects" placeholder="public.table1,public.table2" /></div>
+              <div class="field"><span>User Prompt</span><input id="ingPrompt" placeholder="optional prompt" /></div>
+              <div class="field"><span>Approval ID (optional)</span><input id="ingApprovalId" placeholder="e.g. 47cfba6c-a0e" /></div>
+              <label class="row checkbox-inline" style="margin:0.4rem 0 0.6rem;">
+                <input id="bronzeOnlyMode" type="checkbox" />
+                <span>Bronze-only mode (skip AI profiling for faster ingest)</span>
+              </label>
+              <div class="field">
+                <span>Run Progress</span>
+                <div class="progress-wrap">
+                  <div id="runProgressBar" class="progress-bar"></div>
+                </div>
+                <small id="runProgressText" class="muted">Idle</small>
+              </div>
+              <div class="row">
+                <button id="runIngestBtn" class="btn accent" type="button">Run Ingest</button>
+                <button id="refreshRunBtn" class="btn" type="button">Refresh Run Status</button>
+              </div>
+            </article>
+          </section>
+
+          <section class="panel-grid" data-panel="observability">
+            <article class="card card-silver card-interactive">
+              <h2><span class="section-icon"><svg class="icon-svg"><use href="#i-shield"/></svg></span>Approvals</h2>
+              <div class="row">
+                <select id="apTenantId">
+                  <option value="default">Default Tenant</option>
+                </select>
+                <button id="listApprovalsBtn" class="btn">Refresh</button>
+              </div>
+              <div id="approvalsList" class="list muted">No approvals loaded.</div>
+            </article>
+          </section>
+
+          <section class="panel-grid" data-panel="bronze">
+            <article class="card card-bronze card-interactive span-2">
+              <h2><span class="section-icon"><svg class="icon-svg"><use href="#i-layers"/></svg></span>Bronze Viewer</h2>
+              <div class="row">
+                <select id="bronzeTenantId">
+                  <option value="default">Default Tenant</option>
+                </select>
+                <select id="bronzeDomainId">
+                  <option value="default">Default Domain</option>
+                </select>
+                <button id="refreshBronzeBtn" class="btn" type="button">Refresh Datasets</button>
+                <button id="deleteAllBronzeBtn" class="btn" type="button">Delete All</button>
+              </div>
+              <div class="row" style="margin-top:0.6rem;">
+                <select id="bronzeSourceFilter">
+                  <option value="">All sources</option>
+                </select>
+                <select id="bronzeDatasetFilter">
+                  <option value="">Select dataset...</option>
+                </select>
+                <button id="previewBronzeDatasetBtn" class="btn" type="button">Load Dataset</button>
+                <button id="deleteBronzeSelectedBtn" class="btn" type="button">Delete Selected</button>
+                <button id="clearProfileCacheBtn" class="btn" type="button">Clear Profile Cache</button>
+                <button id="clearBronzeFiltersBtn" class="btn" type="button">Clear Filters</button>
+                <span id="bronzeCountBadge" class="sql-badge">0 datasets</span>
+              </div>
+              <div class="bronze-preview-head" style="margin-top:0.6rem;">
+                <h3 id="bronzeSelectedLabel">Dataset Preview</h3>
+              </div>
+              <div id="bronzePreview" class="list muted">Select a source and dataset to preview rows. You can also choose Metadata or Profile.</div>
+            </article>
+          </section>
+
+          <section class="panel-grid" data-panel="mappings">
+            <article class="card card-silver card-interactive span-2">
+              <h2><span class="section-icon"><svg class="icon-svg"><use href="#i-code"/></svg></span>Semantic Mappings</h2>
+              <div class="row">
+                <select id="mapTenantId">
+                  <option value="default">Default Tenant</option>
+                </select>
+                <select id="mapDomainId">
+                  <option value="default">Default Domain</option>
+                </select>
+                <select id="mapSourceId">
+                  <option value="">Select source...</option>
+                </select>
+                <select id="mapDataset">
+                  <option value="">Select dataset...</option>
+                </select>
+                <button id="refreshMappingsBtn" class="btn" type="button">Refresh</button>
+              </div>
+              <div class="row">
+                <select id="mapSourceColumn">
+                  <option value="">Select source column...</option>
+                </select>
+                <select id="mapTargetEntity">
+                  <option value="">Select target entity...</option>
+                  <option value="patient">patient</option>
+                  <option value="encounter">encounter</option>
+                  <option value="provider">provider</option>
+                  <option value="organization">organization</option>
+                  <option value="claim">claim</option>
+                  <option value="transaction">transaction</option>
+                </select>
+                <select id="mapTargetColumn">
+                  <option value="">Select target column...</option>
+                </select>
+              </div>
+              <div class="row">
+                <input id="mapTransformExpr" placeholder="transform expr (optional)" />
+                <input id="mapConfidence" value="0.5" />
+                <input id="mapReason" placeholder="reason (optional)" />
+                <button id="proposeMappingBtn" class="btn accent" type="button">Propose Mapping</button>
+              </div>
+              <div id="mappingsList" class="list muted">No mappings loaded.</div>
+            </article>
+          </section>
+
+          <section class="panel-grid" data-panel="quality">
+            <article class="card card-silver card-interactive span-2">
+              <h2><span class="section-icon"><svg class="icon-svg"><use href="#i-shield"/></svg></span>Quality Checks</h2>
+              <div class="row">
+                <select id="qualityTenantId">
+                  <option value="default">Default Tenant</option>
+                </select>
+                <select id="qualitySourceId">
+                  <option value="">Select source...</option>
+                </select>
+                <select id="qualityDataset">
+                  <option value="">Select dataset...</option>
+                </select>
+                <select id="qualityChecksPreset">
+                  <option value="recommended">Recommended Checks</option>
+                  <option value="strict">Strict Checks</option>
+                  <option value="basic">Basic Checks</option>
+                </select>
+              </div>
+              <div class="row">
+                <button id="qualityValidateBtn" class="btn accent" type="button">Validate</button>
+                <button id="qualityRefreshBtn" class="btn" type="button">Refresh Results</button>
+              </div>
+              <div id="qualityList" class="list muted">No quality results loaded.</div>
+            </article>
+          </section>
+
+          <section class="panel-grid" data-panel="contracts">
+            <article class="card card-silver card-interactive span-2">
+              <h2><span class="section-icon"><svg class="icon-svg"><use href="#i-settings"/></svg></span>Dataset Contracts</h2>
+              <div class="row">
+                <select id="contractTenantId">
+                  <option value="default">Default Tenant</option>
+                </select>
+                <select id="contractSourceId">
+                  <option value="">Select source...</option>
+                </select>
+                <select id="contractDatasetName">
+                  <option value="">Select dataset...</option>
+                </select>
+                <input id="contractVersion" value="1" />
+                <input id="contractFreshness" placeholder="freshness sla (min)" />
+              </div>
+              <div class="row">
+                <select id="contractRequiredCols" multiple size="4" style="min-width:280px;">
+                  <option value="">Select required columns...</option>
+                </select>
+                <label class="toggle" for="contractActive">
+                  <input id="contractActive" type="checkbox" checked />
+                  <span class="toggle-slider" aria-hidden="true"></span>
+                  <span class="toggle-text">Active</span>
+                </label>
+              </div>
+              <div class="field"><span>Schema Contract (JSON)</span><textarea id="contractSchema" rows="5" placeholder='{\"patient_id\":\"string\"}'></textarea></div>
+              <div class="field"><span>DQ Policy (JSON)</span><textarea id="contractDqPolicy" rows="4" placeholder='{\"block_on\":[\"critical\",\"error\"]}'></textarea></div>
+              <div class="row">
+                <button id="contractSaveBtn" class="btn accent" type="button">Save Contract</button>
+                <button id="contractLoadBtn" class="btn" type="button">Load Contract</button>
+              </div>
+              <div id="contractResult" class="list muted">No contract loaded.</div>
+            </article>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="approvalModal" class="approval-modal" aria-hidden="true">
+    <div id="approvalModalBackdrop" class="approval-modal-backdrop"></div>
+    <div class="approval-modal-card" role="dialog" aria-modal="true" aria-labelledby="approvalModalTitle">
+      <h3 id="approvalModalTitle">Approval Required</h3>
+      <p class="muted">Pipeline paused for manual review before continuing.</p>
+      <div class="approval-modal-grid">
+        <div><span class="muted">Run ID</span><b id="approvalModalRunId">-</b></div>
+        <div><span class="muted">Reason</span><b id="approvalModalReason">-</b></div>
+        <div><span class="muted">Approval ID</span><b id="approvalModalApprovalId">-</b></div>
+      </div>
+      <p id="approvalModalHint" class="muted">Approve request, then re-run ingest with this Approval ID.</p>
+      <div class="row">
+        <button id="approvalModalClose" class="btn" type="button">Close</button>
+        <button id="approvalModalApproveResume" class="btn accent" type="button">Approve + Resume</button>
+        <button id="approvalModalGoApprovals" class="btn accent" type="button">View Approvals</button>
+        <button id="approvalModalGoIngest" class="btn" type="button">Continue Ingest</button>
+      </div>
+    </div>
+  </div>
+  <div id="confirmModal" class="approval-modal" aria-hidden="true">
+    <div id="confirmModalBackdrop" class="approval-modal-backdrop"></div>
+    <div class="approval-modal-card confirm-modal-card" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+      <h3 id="confirmModalTitle">Confirm Action</h3>
+      <p id="confirmModalMessage" class="muted">Are you sure?</p>
+      <div class="row">
+        <button id="confirmModalNo" class="btn" type="button">No</button>
+        <button id="confirmModalYes" class="btn accent" type="button">Yes</button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./js/main.js?v=34"></script>
+</body>
+</html>

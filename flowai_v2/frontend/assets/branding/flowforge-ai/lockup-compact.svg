@@ -1,0 +1,19 @@
+<svg width="450" height="180" viewBox="0 0 450 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ForgeFlow AI2 Data Ops compact lockup">
+  <defs>
+    <linearGradient id="bc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#42E8FF"/>
+      <stop offset="100%" stop-color="#27C6FF"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="446" height="176" rx="30" fill="#0A1324" stroke="#20406B" stroke-width="2"/>
+  <circle cx="88" cy="90" r="60" fill="#0D1D37" stroke="#2B4F7E" stroke-width="2"/>
+  <path d="M55 67h51" stroke="url(#bc)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M55 89h42" stroke="url(#bc)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M55 111h34" stroke="url(#bc)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M66 92h8l4-10 8 20 8-14h10" fill="none" stroke="#FFC766" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M110 63c28 8 28 48 0 55" fill="none" stroke="#FFC766" stroke-width="6" stroke-linecap="round"/>
+  <text x="166" y="92" font-size="50" font-family="Sora, Space Grotesk, Avenir Next, Segoe UI, sans-serif">
+    <tspan fill="#53E6FF" font-weight="700">Forge</tspan><tspan dx="-2" fill="#EAF1FF" font-weight="620">Flow</tspan>
+  </text>
+  <text x="168" y="128" fill="#9FAFCC" font-size="18" font-family="JetBrains Mono, IBM Plex Mono, Menlo, monospace" font-weight="600" letter-spacing="2.2">AI2 DATA OPS</text>
+</svg>

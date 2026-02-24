@@ -1,0 +1,23 @@
+<svg width="980" height="240" viewBox="0 0 980 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ForgeFlow concept C wordmark">
+  <defs>
+    <linearGradient id="c-shell" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0A1324"/>
+      <stop offset="100%" stop-color="#132643"/>
+    </linearGradient>
+    <linearGradient id="c-cyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#42E8FF"/>
+      <stop offset="100%" stop-color="#27C6FF"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="976" height="236" rx="38" fill="url(#c-shell)" stroke="#1F3E69" stroke-width="2"/>
+  <rect x="24" y="24" width="164" height="192" rx="34" fill="#0D1D37" stroke="#2A4B78" stroke-width="2"/>
+  <path d="M52 86h86" stroke="url(#c-cyan)" stroke-width="11" stroke-linecap="round"/>
+  <path d="M52 122h66" stroke="url(#c-cyan)" stroke-width="11" stroke-linecap="round"/>
+  <path d="M52 158h52" stroke="url(#c-cyan)" stroke-width="11" stroke-linecap="round"/>
+  <circle cx="142" cy="96" r="8" fill="#FFC766"/>
+  <circle cx="142" cy="122" r="8" fill="#FFC766"/>
+  <circle cx="142" cy="148" r="8" fill="#FFC766"/>
+  <text x="214" y="108" fill="#53E6FF" font-size="66" font-family="Sora, Space Grotesk, Avenir Next, Segoe UI, sans-serif" font-weight="760" letter-spacing="1">Forge</text>
+  <text x="472" y="108" fill="#D8E8FF" font-size="66" font-family="Sora, Space Grotesk, Avenir Next, Segoe UI, sans-serif" font-weight="660" letter-spacing="1">Flow</text>
+  <text x="214" y="166" fill="#9FAFCC" font-size="34" font-family="JetBrains Mono, IBM Plex Mono, Menlo, monospace" font-weight="600" letter-spacing="7">PIPELINES THAT HOLD</text>
+</svg>

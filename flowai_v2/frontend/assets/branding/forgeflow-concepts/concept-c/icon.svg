@@ -1,0 +1,15 @@
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ForgeFlow concept C icon">
+  <defs>
+    <linearGradient id="ci" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#42E8FF"/>
+      <stop offset="100%" stop-color="#27C6FF"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="244" height="244" rx="50" fill="#0A1324" stroke="#2A4B78" stroke-width="4"/>
+  <path d="M62 92h126" stroke="url(#ci)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M62 128h96" stroke="url(#ci)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M62 164h74" stroke="url(#ci)" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="194" cy="96" r="9" fill="#FFC766"/>
+  <circle cx="170" cy="128" r="9" fill="#FFC766"/>
+  <circle cx="148" cy="164" r="9" fill="#FFC766"/>
+</svg>

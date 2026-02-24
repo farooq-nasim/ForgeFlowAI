@@ -1,0 +1,186 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Length 2818 >>
+stream
+BT
+/F1 10.5 Tf
+1 0 0 1 48 752 Tm
+14 TL
+(PURE HEALTH INTERVIEW ONE-PAGER \(PRINT READY\)) Tj
+T*
+() Tj
+T*
+(Name/Role Positioning) Tj
+T*
+(Senior Data & AI Architect / Principal Data Architect candidate) Tj
+T*
+(Built enterprise healthcare data platform during acquisition phase; delivered scale, trust,) Tj
+T*
+(speed, and cost outcomes.) Tj
+T*
+() Tj
+T*
+(30-Second Introduction) Tj
+T*
+(At Pure Health, I joined during rapid acquisitions where each entity had separate legacy BI) Tj
+T*
+(and manual KPI reporting.) Tj
+T*
+(I led a hub-edge enterprise data architecture on PureCloud, implemented phased medallion) Tj
+T*
+(pipelines plus CDC, and moved) Tj
+T*
+(leadership from manual monthly reporting to trusted daily and near real-time insights.) Tj
+T*
+(The transformation also removed Oracle ULA dependency and reduced licensing cost to about) Tj
+T*
+(20% of prior levels.) Tj
+T*
+() Tj
+T*
+(Core Context \(Problem\)) Tj
+T*
+(- Acquisition-driven fragmentation across entities) Tj
+T*
+(- Manual KPI consolidation before ExCom meetings) Tj
+T*
+(- Trust/reconciliation issues in numbers) Tj
+T*
+(- Data not available when leadership needed it) Tj
+T*
+() Tj
+T*
+(What I Architected \(Design + Execution\)) Tj
+T*
+(- KPMG data maturity assessment across 11 domains \(current state, gaps, target state\)) Tj
+T*
+(- Target blueprint: Hub-and-Edge model on PureCloud) Tj
+T*
+(- Principle: consume data where generated, while enabling group-level standardized) Tj
+T*
+(  reporting) Tj
+T*
+(- POC validated end-to-end flow: ingestion -> storage -> processing -> consumption) Tj
+T*
+(- Implementation flow: Enterprise SFTP -> Bronze -> Silver \(quality\) ->) Tj
+T*
+(  Transformation/Consumption) Tj
+T*
+(- Added log-based CDC for near real-time operational use cases) Tj
+T*
+() Tj
+T*
+(Business Outcomes \(Impact\)) Tj
+T*
+(- Daily executive KPI visibility \(4x10m management screen\)) Tj
+T*
+(- Large reduction in manual effort for KPI preparation) Tj
+T*
+(- Improved trust and reconciliation of enterprise metrics) Tj
+T*
+(- Near real-time monitoring for emergency/operational decisions) Tj
+T*
+(- Legacy edge modernization \(previously complex multi-layer, slow processing\)) Tj
+T*
+(- Licensing optimization: Oracle ULA removed; cost reduced to ~20% of previous level) Tj
+T*
+() Tj
+T*
+(Pure Health Use Cases Delivered) Tj
+T*
+(1. Executive KPI command view \(daily trusted visibility\)) Tj
+T*
+(2. Real-time emergency and operational monitoring \(CDC-driven\)) Tj
+T*
+(3. Patient wait-time monitoring improvement \(Royals First\)) Tj
+T*
+(4. National command-center routing \(Hospitals + NCM + ADCDA feeds\)) Tj
+T*
+(5. Automated discharges and LOS optimization) Tj
+T*
+(6. Longevity app analytics/data enablement) Tj
+T*
+(7. Predictive model support for flu-season budgeting) Tj
+T*
+(8. Cost optimization via Oracle ULA exit and licensing reduction) Tj
+T*
+() Tj
+ET
+endstream
+endobj
+3 0 obj
+<< /Type /Page /Parent 6 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 2 0 R >>
+endobj
+4 0 obj
+<< /Length 858 >>
+stream
+BT
+/F1 10.5 Tf
+1 0 0 1 48 752 Tm
+14 TL
+(Numbers to Repeat in Interview) Tj
+T*
+(- 800+ data sources) Tj
+T*
+(- 400+ TB governed data) Tj
+T*
+(- 20+ cross-functional team) Tj
+T*
+(- Licensing reduced to ~20% after Oracle ULA removal) Tj
+T*
+() Tj
+T*
+(Universal Answer Formula \(if asked anything\)) Tj
+T*
+(Problem -> Design -> Execution -> Outcome -> Cost) Tj
+T*
+() Tj
+T*
+(Example close line:) Tj
+T*
+(I build architectures that scale across entities, enforce trust by design, deliver faster) Tj
+T*
+(decisions,) Tj
+T*
+(and materially reduce run cost.) Tj
+T*
+() Tj
+T*
+(Three Smart Questions to Ask Interviewer) Tj
+T*
+(1. What are the top 3 outcomes expected from this role in the first 12 months?) Tj
+T*
+(2. Where is the current bottleneck: data trust, latency, ownership, or cost?) Tj
+T*
+(3. How are architecture standards governed across domain teams today?) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 6 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Type /Pages /Kids [ 3 0 R 5 0 R ] /Count 2 >>
+endobj
+7 0 obj
+<< /Type /Catalog /Pages 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000085 00000 n 
+0000002955 00000 n 
+0000003081 00000 n 
+0000003990 00000 n 
+0000004116 00000 n 
+0000004181 00000 n 
+trailer
+<< /Size 8 /Root 7 0 R >>
+startxref
+4230
+%%EOF

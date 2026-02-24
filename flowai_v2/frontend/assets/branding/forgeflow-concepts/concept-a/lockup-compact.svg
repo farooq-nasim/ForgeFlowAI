@@ -1,0 +1,16 @@
+<svg width="660" height="180" viewBox="0 0 660 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ForgeFlow concept A compact lockup">
+  <defs>
+    <linearGradient id="ac" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#42E8FF"/>
+      <stop offset="100%" stop-color="#27C6FF"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="656" height="176" rx="30" fill="#0A1324" stroke="#20406B" stroke-width="2"/>
+  <rect x="22" y="20" width="118" height="140" rx="22" fill="#0D1D37" stroke="#2B4F7E" stroke-width="2"/>
+  <path d="M44 60H100" stroke="url(#ac)" stroke-width="9" stroke-linecap="round"/>
+  <path d="M44 90H88" stroke="url(#ac)" stroke-width="9" stroke-linecap="round"/>
+  <path d="M44 120H76" stroke="url(#ac)" stroke-width="9" stroke-linecap="round"/>
+  <path d="M100 66L115 90L100 114" fill="none" stroke="#FFC766" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="162" y="96" fill="#53E6FF" font-size="50" font-family="Sora, Space Grotesk, Avenir Next, Segoe UI, sans-serif" font-weight="760">FORGE</text>
+  <text x="362" y="96" fill="#EAF1FF" font-size="50" font-family="Sora, Space Grotesk, Avenir Next, Segoe UI, sans-serif" font-weight="650">FLOW</text>
+</svg>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Pipeline Testing & Self-Healing"
+  short_description: "Test and harden AI/data pipelines at scale."
+  default_prompt: "Design and execute deterministic quality, stress, and self-healing tests for Python LangGraph, LLM, and data pipelines with clear release gates."
